@@ -37,7 +37,7 @@ def _fetch_issues(
         assignedIssues(
           first: 50
           after: $after
-          filter: { createdAt: { gte: $cutoff } }
+          filter: { updatedAt: { gte: $cutoff } }
         ) {
           nodes {
             identifier
@@ -45,6 +45,7 @@ def _fetch_issues(
             description
             url
             createdAt
+            updatedAt
           }
           pageInfo {
             hasNextPage
@@ -89,6 +90,7 @@ def main() -> None:
                 f"Title: {issue.get('title', '')}",
                 f"URL: {issue.get('url', '')}",
                 f"Created At: {issue.get('createdAt', '')}",
+                f"Updated At: {issue.get('updatedAt', '')}",
             ]
             handle.write("\n".join(fields))
             if description:
